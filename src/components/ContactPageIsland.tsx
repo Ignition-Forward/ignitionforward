@@ -5,6 +5,8 @@ import { ChevronDown, ArrowRight, Check, HelpCircle, Users, User, Building2, Roc
 import { toast, Toaster } from "sonner";
 import CometCTA from "./CometCTAIsland";
 
+const CALENDAR_URL = "https://cal.com/zachburkes/15min";
+
 /*
  * CONTACT PAGE - Smart Form Design
  *
@@ -209,6 +211,10 @@ export default function Contact() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleCalendarOpen = () => {
+    track("calendar_opened", { placement: "contact_success" });
   };
 
   // Chip selector component
@@ -489,9 +495,21 @@ export default function Contact() {
                   <p className="text-grey-body text-sm md:text-base mb-4">
                     Expect a response within 48 hours to find a time this week.
                   </p>
-                  <CometCTA href="/" variant="link" className="text-sm">
-                    Back to Home
-                  </CometCTA>
+                  <div className="flex flex-col items-center gap-3">
+                    <a
+                      href={CALENDAR_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleCalendarOpen}
+                      className="btn-gold px-6 py-3 inline-flex items-center justify-center gap-2 text-sm font-semibold"
+                    >
+                      Schedule a 15-minute call
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                    <CometCTA href="/" variant="link" className="text-sm">
+                      Back to Home
+                    </CometCTA>
+                  </div>
                 </div>
 
                 {/* FAQ Section - Simplified */}
