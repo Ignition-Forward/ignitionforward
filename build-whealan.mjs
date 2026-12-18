@@ -22,6 +22,6 @@ for (const path of paths) {
 
 await mkdir(output, { recursive: true });
 await writeFile(new URL('index.html', output), page);
-for (const file of ['icon.svg', 'icon-180.png', 'share.png']) {
+for (const file of ['favicon.ico', 'ignition-forward.png', 'icon-180.png', 'share.png']) {
   await copyFile(new URL(file, site), new URL(file, output));
 }
