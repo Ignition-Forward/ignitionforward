@@ -1,8 +1,8 @@
 # Ignition Forward staging site
 
-The `whealan/` directory contains the standalone source for the Whealan IF website draft, Uru v93. The branch's Vercel configuration serves only this directory. The existing Astro application and its build scripts are separate.
+The `whealan/` directory contains the standalone source for the Whealan IF website draft, Uru v93. Vercel runs the standalone Node build and serves only the generated `dist-whealan/` folder. The existing Astro application and its build scripts are separate.
 
-To preview from the repository root, run `python3 -m http.server 8080 --directory whealan` and open http://localhost:8080/.
+To preview from the repository root, run `node build-whealan.mjs && python3 -m http.server 8080 --directory dist-whealan` and open http://localhost:8080/.
 
 - `index.html` contains the 34 page sections, hash router, illustrations and motion. Direct links include `/#/team`, `/#/examples` and `/#/conversation`.
 - `editorial/` contains the shared layout, typography, responsive styles and interactions. Fonts, portraits and share artwork ship locally.

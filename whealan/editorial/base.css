@@ -1,4 +1,4 @@
-/* Shared editorial foundation for the review Gem. */
+/* Shared editorial foundation. */
 html.if-editorial[data-look="kinetic"] {
   --if-paper: #f9f9f6;
   --if-clay: #f2f2eb;
@@ -198,7 +198,7 @@ html.if-editorial[data-look="kinetic"] :is(a, button):hover > .arr {
   transform: translateX(3px);
 }
 
-/* Navigation keeps the reading surface and the review drawer in view. */
+/* Navigation. */
 html.if-editorial[data-look="kinetic"] .top {
   border-bottom: 1px solid var(--if-rule);
   transform: none;

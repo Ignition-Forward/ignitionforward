@@ -428,7 +428,7 @@ html.if-editorial[data-look="kinetic"] .if-practice [data-anchor="proof"] .door 
   margin-top: 16px;
 }
 
-/* The examples index points to the original review anchors. */
+/* The examples index points to the five category anchors. */
 html.if-editorial[data-look="kinetic"] [data-page="examples"] .hero-main {
   max-width: 1020px;
 }
