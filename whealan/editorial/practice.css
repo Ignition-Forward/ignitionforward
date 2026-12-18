@@ -2127,7 +2127,6 @@ html.if-editorial[data-look="kinetic"] .conversation-layout .frow label {
   line-height: 1.3;
 }
 .conversation-layout .req { color: var(--if-accent); }
-.conversation-layout .fhint { font-size: .875rem; margin: 0; }
 html.if-editorial[data-look="kinetic"] .conversation-layout .frow :is(input, textarea) {
   min-height: 48px;
   min-width: 0;
@@ -2179,7 +2178,6 @@ html.if-editorial[data-look="kinetic"] .conversation-layout .form-end .btn { mar
   html.if-editorial[data-look="kinetic"] .page .conversation-layout .form { gap: 14px 12px; }
   .conversation-layout .frow { gap: 6px; }
   html.if-editorial[data-look="kinetic"] .conversation-layout .frow label { font-size: .9375rem; }
-  .conversation-layout .fhint { font-size: .8125rem; }
   html.if-editorial[data-look="kinetic"] .conversation-layout .frow :is(input, textarea) { min-height: 44px; padding: 8px; }
   html.if-editorial[data-look="kinetic"] .conversation-layout .frow textarea { height: 80px; }
   .conversation-layout .form-end { grid-template-columns: 1fr; gap: 12px; margin: 0; }
