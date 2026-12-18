@@ -988,6 +988,12 @@ html.if-editorial[data-look="kinetic"] [data-page="team"] :is(.portrait img, img
   box-shadow: none;
 }
 
+@media (720px < width <= 820px) {
+  html.if-editorial[data-look="kinetic"] [data-page="team"] [data-anchor="specialists"] .people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 html.if-editorial[data-look="kinetic"] [data-page="team"] .person {
   padding-top: 20px;
   border-top: 1px solid #d8d6cd;
