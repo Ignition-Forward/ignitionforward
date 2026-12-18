@@ -86,3 +86,6 @@ form.addEventListener('submit', async event => {
     button.querySelector('span').textContent = 'Contact us';
   }
 });
+
+// Enable submission only after the handler is attached.
+button.disabled = false;

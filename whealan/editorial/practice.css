@@ -2230,4 +2230,4 @@ html.if-editorial[data-look="kinetic"] .conversation-layout .form-end .btn { mar
 }
 .conversation-layout .contact-received svg { color: var(--if-accent); }
 .conversation-layout .contact-received h2 { margin: 20px 0 12px; }
-.conversation-layout .contact-received p { max-width: 36ch; font-size: 1.25rem; }
+.conversation-layout .contact-received p { max-width: 36ch; font-size: 1.25rem; text-wrap: balance; }
