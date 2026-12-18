@@ -1,0 +1,1004 @@
+/* Shared editorial foundation for the review Gem. */
+html.if-editorial[data-look="kinetic"] {
+  --if-paper: #f9f9f6;
+  --if-clay: #f2f2eb;
+  --if-rule: #ebe9e1;
+  --if-ink: #100f0f;
+  --if-mid: #4e4e48;
+  --if-muted: #70706b;
+  --if-muted-on-clay: #64645e;
+  --if-accent: #1a45ae;
+  --if-navy: #1a2332;
+  --if-accent-on-dark: #86a8ff;
+  --if-accent-wash: #dce7ff;
+  --if-on-accent: #ffffff;
+  --if-error: #9b1c1c;
+  --if-pad: clamp(20px, 4.5vw, 64px);
+  --if-radius: 4px;
+  --if-display: clamp(42px, 6vw, 88px);
+  --if-heading: clamp(32px, 4.2vw, 56px);
+  --if-subheading: clamp(22px, 2.25vw, 32px);
+  --if-chapter: clamp(48px, 6vw, 96px);
+  --paper: var(--if-paper);
+  --paper2: var(--if-clay);
+  --ink: var(--if-ink);
+  --mid: var(--if-mid);
+  --rule: var(--if-rule);
+  --silver: #c5c2b8;
+  --steel: var(--if-muted);
+  --gold: var(--if-accent);
+  --goldt: var(--if-navy);
+  --sig: var(--if-accent);
+  --sigd: var(--if-ink);
+  --sigl: var(--if-accent);
+  --sigrgb: 26 69 174;
+  --kb: var(--if-accent);
+  --ks: var(--if-accent);
+  --ksd: var(--if-ink);
+  --kshade: var(--if-rule);
+  --kfocus: var(--if-accent);
+  --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Montserrat", var(--sans);
+  --pad: var(--if-pad);
+  --err: var(--if-error);
+  --toph: 69px;
+  color-scheme: light;
+  scroll-padding-block-end: 76px;
+}
+
+html.if-editorial[data-look="kinetic"][data-accent="ember"] {
+  --kb: var(--if-accent);
+  --ks: #9f3a22;
+}
+
+html.if-editorial[data-look="kinetic"][data-accent="pine"] {
+  --ks: #26654c;
+}
+
+html.if-editorial[data-look="kinetic"][data-accent="cobalt"] {
+  --ks: var(--if-accent);
+}
+
+html.if-editorial[data-look="kinetic"] :is(body, .page, .hero, .band, .sec, .top, .nav) {
+  background-color: var(--if-paper);
+  color: var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] body {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+}
+
+html.if-editorial[data-look="kinetic"] .wrap {
+  max-width: 1408px;
+  padding-inline: var(--if-pad);
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sec, .hero-art, .top, .pick-group[aria-expanded="true"]),
+html.if-editorial[data-look="kinetic"] .page > .sec.tone-tint:nth-of-type(n) {
+  --paper: var(--if-paper);
+  --paper2: var(--if-clay);
+  --ink: var(--if-ink);
+  --mid: var(--if-mid);
+  --rule: var(--if-rule);
+  --silver: #c5c2b8;
+  --steel: var(--if-muted);
+  --gold: var(--if-accent);
+  --goldt: var(--if-navy);
+  --sig: var(--ks);
+  --sigd: var(--if-ink);
+  --kfocus: var(--if-accent);
+  --kshade: var(--if-rule);
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sec.tone-tint, .sec.sec-flush),
+html.if-editorial[data-look="kinetic"] .page > .sec.tone-tint:nth-of-type(n) {
+  --paper: var(--if-clay);
+  --steel: var(--if-muted-on-clay);
+  background-color: var(--if-clay);
+  color: var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] :is(.tile:not(.ex-offer):not(.voice-slot), .tm:not(.tm-draft), .shift-side, .way-tile, .tdoor, .bigdoor, .cmp, .fcard, .pick-group, .pick-panel, .form) {
+  --paper: var(--if-paper);
+  --paper2: var(--if-clay);
+  --ink: var(--if-ink);
+  --mid: var(--if-mid);
+  --rule: var(--if-rule);
+  --silver: #c5c2b8;
+  --steel: var(--if-muted-on-clay);
+  --gold: var(--if-accent);
+  --goldt: var(--if-navy);
+  --sig: var(--ks);
+  --sigd: var(--if-ink);
+  border: 1px solid var(--if-rule);
+  border-radius: var(--if-radius);
+  background-color: var(--if-paper);
+  color: var(--if-ink);
+  box-shadow: none;
+}
+
+html.if-editorial[data-look="kinetic"] ::selection {
+  background: var(--if-accent);
+  color: var(--if-on-accent);
+}
+
+html.if-editorial[data-look="kinetic"] :is(button, a[href], summary, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.if-editorial[data-look="kinetic"] :focus-visible {
+  outline: 2px solid var(--kfocus);
+  outline-offset: 4px;
+}
+
+html.if-editorial[data-look="kinetic"] .page:focus {
+  outline: none;
+}
+
+html.if-editorial[data-look="kinetic"] main :is(a, button, input, select, summary, textarea):focus-visible {
+  scroll-margin-top: calc(var(--toph) + 12px);
+}
+
+html.if-editorial[data-look="kinetic"] :is(h1, h2, h3) {
+  font-family: var(--sans);
+  font-variation-settings: normal;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+html.if-editorial[data-look="kinetic"] :is(h1, .hero-wide h1, .gp h1, .hero-solo h1, .hero-home h1) {
+  font-size: var(--if-display);
+  line-height: 0.99;
+  letter-spacing: -0.052em;
+}
+
+html.if-editorial[data-look="kinetic"][data-headline="craft"] .hero-home h1 {
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1.02;
+}
+
+html.if-editorial[data-look="kinetic"] :is(h2, .gp .sec-head h2) {
+  font-size: var(--if-heading);
+  line-height: 1.04;
+  letter-spacing: -0.046em;
+}
+
+html.if-editorial[data-look="kinetic"] h3 {
+  font-size: var(--if-subheading);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+html.if-editorial[data-look="kinetic"] .mono {
+  font-family: var(--mono);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  font-variation-settings: normal;
+  letter-spacing: 0.045em;
+  line-height: 1.36;
+}
+
+html.if-editorial[data-look="kinetic"] .sq {
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: 8px;
+  background: var(--if-accent);
+  outline: 1px solid var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] .arr {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+  transition: transform 160ms var(--ease);
+}
+
+html.if-editorial[data-look="kinetic"] :is(a, button):hover > .arr {
+  transform: translateX(3px);
+}
+
+/* Navigation keeps the reading surface and the review drawer in view. */
+html.if-editorial[data-look="kinetic"] .top {
+  border-bottom: 1px solid var(--if-rule);
+  transform: none;
+  transition: none;
+}
+
+html.if-editorial[data-look="kinetic"] .top.lk-kinetic-up {
+  transform: none;
+}
+
+html.if-editorial[data-look="kinetic"] .top .wrap {
+  gap: clamp(16px, 2vw, 32px);
+  min-height: calc(var(--toph) - 1px);
+  max-width: 1408px;
+}
+
+html.if-editorial[data-look="kinetic"] .brand {
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  gap: 10px;
+  color: inherit;
+}
+
+html.if-editorial[data-look="kinetic"] .brand .mark {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+html.if-editorial[data-look="kinetic"] .brand .mark .u {
+  fill: var(--if-accent);
+  stroke: var(--ink);
+  stroke-width: 0.65;
+}
+
+html.if-editorial[data-look="kinetic"] .nav {
+  gap: clamp(13px, 1.95vw, 30px);
+  white-space: nowrap;
+}
+
+html.if-editorial[data-look="kinetic"] .nav a {
+  padding: 0;
+  min-height: 44px;
+  color: var(--if-mid);
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: normal;
+  border: 0;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+html.if-editorial[data-look="kinetic"] .nav a:is(:hover, [aria-current="page"]) {
+  background: none;
+  color: var(--if-ink);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+
+html.if-editorial[data-look="kinetic"] .top-cta {
+  align-self: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 0 0 8px;
+  gap: 8px;
+  color: var(--if-ink);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+html.if-editorial[data-look="kinetic"] .top-cta span {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 2px;
+}
+
+html.if-editorial[data-look="kinetic"] .top-cta:hover {
+  background: transparent;
+}
+
+html.if-editorial[data-look="kinetic"] .top-cta:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--if-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+html.if-editorial[data-look="kinetic"] .menu-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--if-ink);
+  background: transparent;
+  border: 1px solid #c5c2b8;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+html.if-editorial[data-look="kinetic"] .menu-btn:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--if-ink);
+  background: var(--if-accent);
+  color: var(--if-on-accent);
+}
+
+/* Page introductions and chapter rhythm. */
+html.if-editorial[data-look="kinetic"] :is(.hero, .gp .hero-wide) {
+  max-width: none;
+  padding-inline: max(var(--if-pad), calc(50% - 704px + var(--if-pad)));
+  padding-block: var(--if-chapter);
+}
+
+html.if-editorial[data-look="kinetic"] .hero-head {
+  row-gap: clamp(24px, 4vw, 56px);
+  column-gap: clamp(16px, 2vw, 32px);
+}
+
+html.if-editorial[data-look="kinetic"] .hero-main {
+  min-width: 0;
+}
+
+html.if-editorial[data-look="kinetic"] .hero-art {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+  aspect-ratio: 4 / 3;
+  padding: clamp(24px, 4vw, 56px);
+  border: 1px solid var(--if-rule);
+  border-radius: var(--if-radius);
+  background-color: var(--if-clay);
+  box-shadow: none;
+  color: var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] .hero-art .sfig-xl {
+  max-width: 204px;
+}
+
+html.if-editorial[data-look="kinetic"] .fcard {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+html.if-editorial[data-look="kinetic"] .fcard img {
+  border: 0;
+  border-radius: var(--if-radius);
+}
+
+html.if-editorial[data-look="kinetic"] .eyebrow {
+  padding: 0;
+  margin-bottom: 16px;
+  background: none;
+  color: var(--if-mid);
+}
+
+html.if-editorial[data-look="kinetic"] .eyebrow .sq {
+  background: var(--if-accent);
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sub, .hero:not(.hero-wide) .sub, .hard) {
+  max-width: 60ch;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--if-mid);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+html.if-editorial[data-look="kinetic"] .lead {
+  max-width: 54ch;
+  font-size: clamp(19px, 2.1vw, 27px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.024em;
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sec, .gp .sec, .sec.sec-flush, .hero-home + .sec) {
+  padding-block: var(--if-chapter);
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sec.tone-paper, .sec.tone-tint, .sec.sec-flush) {
+  border-top: 1px solid var(--if-rule);
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sec-head, .gp .sec-head) {
+  align-items: baseline;
+  gap: 12px 24px;
+  padding-top: 0;
+  margin-bottom: clamp(24px, 4vw, 56px);
+  border: 0;
+}
+
+html.if-editorial[data-look="kinetic"] .sec-head::before {
+  content: none;
+}
+
+html.if-editorial[data-look="kinetic"] [data-page="home"] > .quote-wall {
+  padding-top: 0;
+}
+
+html.if-editorial[data-look="kinetic"] .quote-wall-head {
+  align-items: flex-end;
+}
+
+html.if-editorial[data-look="kinetic"] .quote-wall-head h2 {
+  align-self: flex-start;
+}
+
+.quote-wall-controls:not([hidden]) {
+  display: flex;
+  gap: 8px;
+}
+
+.quote-wall-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #c5c2b8;
+  border-radius: 2px;
+  background: var(--if-paper);
+  color: var(--if-navy);
+  cursor: pointer;
+}
+
+.quote-wall-button svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.quote-wall-button:hover {
+  border-color: var(--if-navy);
+  background: var(--if-navy);
+  color: var(--if-paper);
+}
+
+.quote-wall-rail {
+  display: flex;
+  gap: clamp(16px, 2vw, 28px);
+  margin: 0;
+  padding: 0 0 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.quote-wall-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.quote-wall-rail[data-loop] {
+  overflow-anchor: none;
+  scroll-snap-type: none;
+}
+
+.quote-wall-item {
+  display: flex;
+  flex: 0 0 43%;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 36px);
+  border: 1px solid var(--if-rule);
+  border-top: 0;
+  background-color: var(--if-clay);
+  color: var(--if-navy);
+  scroll-snap-align: start;
+  user-select: text;
+}
+
+.quote-wall-rail[data-loop] .quote-wall-item {
+  transform: translateX(var(--quote-wall-offset, 0px));
+}
+
+.quote-wall-rail:not([data-loop]) .quote-wall-item:last-child {
+  scroll-snap-align: end;
+}
+
+.quote-wall-item figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 52px);
+  margin: 0;
+}
+
+.quote-wall-item blockquote {
+  margin: 0;
+  font-size: clamp(23px, 2.65vw, 37px);
+  font-weight: 550;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+.testimonial figcaption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.testimonial figcaption .testimonial-portrait {
+  grid-row: 1 / span 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.testimonial figcaption strong {
+  grid-column: 2;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.testimonial figcaption strong:not(:last-child) {
+  align-self: end;
+}
+
+.testimonial figcaption strong:last-child {
+  grid-row: 1 / span 2;
+}
+
+.testimonial figcaption span {
+  grid-column: 2;
+  align-self: start;
+  color: var(--if-mid);
+}
+
+@media (max-width: 760px) {
+  .quote-wall-item {
+    flex-basis: 86%;
+  }
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sec-link, .door, .way-door .door, .tm-link) {
+  color: var(--if-ink);
+  min-height: 44px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 600;
+}
+
+html.if-editorial[data-look="kinetic"] .sec-link {
+  white-space: normal;
+}
+
+html.if-editorial[data-look="kinetic"] .sec-link span {
+  border-bottom-width: 1px;
+}
+
+html.if-editorial[data-look="kinetic"] :is(.door, .way-tile .door) {
+  border-bottom: 1px solid #c5c2b8;
+}
+
+html.if-editorial[data-look="kinetic"] .door:hover {
+  border-bottom-color: var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] :is(.btn, .last .btn, .sec.tone-tint .btn, .form .btn) {
+  min-height: 48px;
+  padding: 10px 16px;
+  gap: 12px;
+  color: var(--if-on-accent);
+  background: var(--if-accent);
+  border: 1px solid var(--if-accent);
+  border-radius: 2px;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+html.if-editorial[data-look="kinetic"] :is(.btn, .last .btn, .sec.tone-tint .btn, .form .btn):is(:hover, :active) {
+  background: var(--if-ink);
+  color: var(--if-paper);
+  border-color: var(--if-ink);
+  box-shadow: none;
+}
+
+html.if-editorial[data-look="kinetic"] .btn .arr {
+  width: 18px;
+  height: 18px;
+}
+
+/* Diagrams keep their original geometry, replay controls, and figure labels. */
+html.if-editorial[data-look="kinetic"] .d :is(.ln, .nd, .busy, .pulse) {
+  stroke-width: 1.45;
+}
+
+html.if-editorial[data-look="kinetic"] .d :is(.sg, .hub, .walk) {
+  stroke-width: 2;
+}
+
+html.if-editorial[data-look="kinetic"] .d .gh {
+  opacity: 0.8;
+}
+
+html.if-editorial[data-look="kinetic"] .fig {
+  --steel: var(--if-muted-on-clay);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+html.if-editorial[data-look="kinetic"] .cmp-tag {
+  background: var(--if-accent);
+  color: var(--if-on-accent);
+}
+
+html.if-editorial[data-look="kinetic"] .fig-top {
+  min-height: 56px;
+  padding-block: 4px;
+  border-top: 1px solid #c5c2b8;
+}
+
+html.if-editorial[data-look="kinetic"] .replay {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #c5c2b8;
+  border-radius: 2px;
+  background: transparent;
+}
+
+html.if-editorial[data-look="kinetic"] .replay svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+}
+
+html.if-editorial[data-look="kinetic"] .replay:hover {
+  background: var(--if-accent);
+  border-color: var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] .replay:hover svg {
+  stroke: var(--if-on-accent);
+}
+
+html.if-editorial[data-look="kinetic"] .plot {
+  margin-top: 28px;
+  border-bottom-width: 1px;
+}
+
+html.if-editorial[data-look="kinetic"] .bar {
+  width: clamp(4px, 44%, 22px);
+}
+
+html.if-editorial[data-look="kinetic"] .up {
+  background: var(--if-accent);
+  outline: 1px solid var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] .cap,
+html.if-editorial[data-look="kinetic"] .join {
+  border-width: 1px;
+}
+
+html.if-editorial[data-look="kinetic"] .curve path {
+  stroke: var(--ks);
+  stroke-width: 1.5;
+}
+
+html.if-editorial[data-look="kinetic"] .end {
+  width: 12px;
+  height: 12px;
+  margin: 0 0 -6px -6px;
+  border: 1px solid var(--if-ink);
+  background-color: var(--if-accent);
+}
+
+html.if-editorial[data-look="kinetic"] .lab-up {
+  color: var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] .axis i {
+  width: 1px;
+  height: 5px;
+}
+
+html.if-editorial[data-look="kinetic"] .span {
+  padding-top: 8px;
+  border-top: 1px solid var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] .span-b {
+  box-shadow: 0 -3px 0 var(--if-accent);
+}
+
+html.if-editorial[data-look="kinetic"] .span::before,
+html.if-editorial[data-look="kinetic"] .span-b::before {
+  width: 1px;
+  height: 6px;
+  top: -4px;
+}
+
+/* Repeated contact panel and footer. */
+html.if-editorial[data-look="kinetic"] .last {
+  --paper: var(--if-clay);
+  --paper2: var(--if-paper);
+  --ink: var(--if-ink);
+  --mid: var(--if-mid);
+  --rule: var(--if-rule);
+  --sig: var(--if-accent);
+  --sigd: var(--if-ink);
+  --kfocus: var(--if-accent);
+  border-top: 1px solid var(--if-rule);
+  padding-block: var(--if-chapter);
+  background: var(--if-clay);
+  color: var(--if-ink);
+}
+
+html.if-editorial[data-look="kinetic"] .last-grid {
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+
+html.if-editorial[data-look="kinetic"] .last-say {
+  grid-column: 1 / 9;
+}
+
+html.if-editorial[data-look="kinetic"] .last h2 {
+  font-size: var(--if-heading);
+  line-height: 1.05;
+  letter-spacing: -0.047em;
+  color: var(--if-ink);
+  text-wrap: pretty;
+}
+
+html.if-editorial[data-look="kinetic"] .terms {
+  margin-top: 12px;
+  color: var(--if-mid);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+}
+
+html.if-editorial[data-look="kinetic"] .field {
+  grid-column: 9 / -1;
+  grid-row: span 2;
+  align-self: center;
+}
+
+html.if-editorial[data-look="kinetic"] .field .fd {
+  opacity: 0.22;
+}
+
+html.if-editorial[data-look="kinetic"] .field .pr {
+  stroke: var(--if-ink);
+  stroke-width: 1;
+}
+
+html.if-editorial[data-look="kinetic"] .field .pd {
+  fill: var(--if-accent);
+  stroke: var(--if-ink);
+  stroke-width: 0.8;
+}
+
+html.if-editorial[data-look="kinetic"] .ask {
+  grid-column: 1 / 9;
+  gap: 8px 24px;
+}
+
+html.if-editorial[data-look="kinetic"] .sent {
+  color: var(--if-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+html.if-editorial[data-look="kinetic"] .sent:hover {
+  text-decoration-thickness: 2px;
+}
+
+html.if-editorial[data-look="kinetic"] .foot {
+  --ink: var(--if-paper);
+  --paper: var(--if-accent);
+  --mid: #cfccc2;
+  --rule: #4e4c45;
+  --kfocus: var(--if-accent-on-dark);
+  background: var(--paper);
+  color: var(--if-paper);
+}
+
+html.if-editorial[data-look="kinetic"] .foot .brand .mark .u {
+  fill: var(--if-accent-on-dark);
+}
+
+html.if-editorial[data-look="kinetic"] .foot .wrap {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: clamp(40px, 5vw, 64px) 88px;
+}
+
+html.if-editorial[data-look="kinetic"] .foot .brand {
+  justify-self: start;
+}
+
+html.if-editorial[data-look="kinetic"] .brandline {
+  grid-column: 1;
+  grid-row: 2;
+  order: initial;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(22px, 3vw, 46px);
+  font-weight: 550;
+  font-variation-settings: normal;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  color: var(--if-paper);
+}
+
+html.if-editorial[data-look="kinetic"] .foot-nav {
+  grid-column: 2;
+  gap: 0 24px;
+  margin-left: 0;
+}
+
+html.if-editorial[data-look="kinetic"] .foot-nav a {
+  color: var(--if-paper);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #76736b;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+html.if-editorial[data-look="kinetic"] .foot-nav a:is(:hover, [aria-current="page"]) {
+  text-decoration-color: var(--if-accent-on-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* Leave the original measurements and state machine intact while keeping the
+   document in normal scroll order and its headings fully readable. */
+html.if-editorial[data-look="kinetic"] .lk-kinetic-band {
+  position: relative;
+  top: auto !important;
+  transform: none !important;
+}
+
+html.if-editorial[data-look="kinetic"] :is(.lk-kinetic-cut, .lk-kinetic-dot, .lk-kinetic-sig) {
+  display: none;
+}
+
+html.if-editorial[data-look="kinetic"] .lk,
+html.if-editorial[data-look="kinetic"] .lk.lk-in {
+  opacity: 1;
+  animation: none;
+}
+
+html.if-editorial[data-look="kinetic"] :is(.sec, .last).lk::after {
+  content: none;
+}
+
+html.if-editorial[data-look="kinetic"] .lk-kinetic-wi,
+html.if-editorial[data-look="kinetic"] .lk-kinetic-pre .lk-kinetic-wi,
+html.if-editorial[data-look="kinetic"] .lk:not(.lk-in) .lk-kinetic-wi {
+  display: inline;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html.if-editorial[data-look="kinetic"] .lk-kinetic-w {
+  display: inline;
+}
+
+html.if-editorial[data-look="kinetic"] .lk-kinetic-mag {
+  transform: none !important;
+}
+
+html.if-editorial[data-look="kinetic"] .steps :is(.step h3, .step p) {
+  opacity: 1;
+  animation: none;
+}
+
+html.if-editorial.js[data-look="kinetic"] .fig :is(.lab, .span),
+html.if-editorial.js[data-look="kinetic"] .ol :is(.ol-rung, .ol-so, .ol-steps li) {
+  opacity: 1;
+  animation: none;
+}
+
+@media (max-width: 1020px) {
+  html.if-editorial[data-look="kinetic"] {
+    --toph: 61px;
+  }
+
+  html.if-editorial[data-look="kinetic"] .nav {
+    top: calc(100% + 1px);
+    height: auto;
+    max-height: calc(100vh - var(--toph));
+    max-height: calc(100dvh - var(--toph));
+    padding: 8px var(--if-pad) 76px;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 1px solid #c5c2b8;
+    background-color: var(--if-paper);
+    box-shadow: 0 12px 20px rgb(16 15 15 / 10%);
+  }
+
+  html.if-editorial[data-look="kinetic"] .nav a {
+    min-height: 51px;
+    border-bottom: 1px solid var(--if-rule);
+    font-size: 18px;
+  }
+
+  html.if-editorial[data-look="kinetic"] .nav a[aria-current="page"] {
+    border-bottom: 1px solid var(--if-rule);
+  }
+
+  html.if-editorial[data-look="kinetic"] .nav .nav-cta {
+    align-self: flex-start;
+    min-height: 46px;
+    margin-top: 16px;
+    padding: 0 14px;
+    border: 1px solid var(--if-accent);
+    border-radius: 2px;
+    background: var(--if-accent);
+    color: var(--if-on-accent);
+    font-size: 16px;
+  }
+
+  html.if-editorial[data-look="kinetic"] .nav .nav-cta:hover {
+    background: var(--if-ink);
+    color: var(--if-paper);
+  }
+}
+
+@media (max-width: 820px) {
+  html.if-editorial[data-look="kinetic"] .hero-art {
+    max-width: 440px;
+    width: 100%;
+    justify-self: start;
+    padding: clamp(20px, 5vw, 44px);
+    aspect-ratio: 3 / 2;
+  }
+
+  html.if-editorial[data-look="kinetic"] .foot .brand .mark .u {
+  fill: var(--if-accent-on-dark);
+}
+
+html.if-editorial[data-look="kinetic"] .foot .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html.if-editorial[data-look="kinetic"] .foot-nav {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  html.if-editorial[data-look="kinetic"] .foot-nav {
+    margin-top: 16px;
+  }
+
+  html.if-editorial[data-look="kinetic"] .last-say,
+  html.if-editorial[data-look="kinetic"] .last .ask {
+    grid-column: 1 / -1;
+  }
+
+  html.if-editorial[data-look="kinetic"] .last .ask {
+    grid-row: 2;
+  }
+
+  html.if-editorial[data-look="kinetic"] .field {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: min(100%, 380px);
+  }
+
+  html.if-editorial[data-look="kinetic"] :is(.hero-side, .ask) .btn {
+    width: auto;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  html.if-editorial[data-look="kinetic"] {
+    --if-pad: 20px;
+    --if-display: clamp(38px, 10.8vw, 48px);
+  }
+
+  html.if-editorial[data-look="kinetic"] .sec-head {
+    flex-wrap: wrap;
+  }
+}
