@@ -32,11 +32,12 @@
     'for-your-team', 'executives', 'news', 'careers', 'conversation'
   ];
   for (const route of practiceRoutes) {
-    document.querySelector(`[data-page="${route}"]`).classList.add('if-practice');
+    document.querySelector(`[data-page="${route}"]`)?.classList.add('if-practice');
   }
 
   // Only make the roster a keyboard scroll target when it overflows.
   const strip = document.querySelector('[data-page="team"] .faces-strip');
+  if (!strip) return;
   // Use the same arrow controls as the testimonials. Keep the whole portrait
   // and the two lines of each name in view at every resting position.
   const controls = document.createElement('div');
@@ -49,8 +50,8 @@
     button.className = 'quote-wall-button';
     button.setAttribute('aria-label', label + ' team members');
     button.setAttribute('aria-controls', strip.id);
-    const arrow = document.querySelector(i ? '[data-quote-next] svg' : '[data-quote-prev] svg');
-    button.append(arrow.cloneNode(true));
+    const path = i ? 'M2 8h12m0 0L9 3m5 5-5 5' : 'M14 8H2m0 0 5-5M2 8l5 5';
+    button.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + path + '"/></svg>';
     button.addEventListener('click', () => {
       const seats = strip.querySelectorAll('.fn');
       const step = seats[1].offsetLeft - seats[0].offsetLeft;
@@ -73,78 +74,12 @@
   strip.addEventListener('scroll', updatePaging, {passive: true});
   new ResizeObserver(updatePaging).observe(strip);
 
-  const examples = document.querySelector('[data-page="examples"]');
-  const index = document.createElement('nav');
-  index.className = 'practice-evidence-index';
-  index.setAttribute('aria-label', examples.dataset.title);
-  for (const chapter of examples.querySelectorAll(':scope > .sec[data-anchor]')) {
-    const link = document.createElement('a');
-    link.setAttribute('aria-label', chapter.querySelector('h2').textContent);
-    link.href = `#/examples/${chapter.dataset.anchor}`;
-    link.dataset.go = 'examples';
-    link.dataset.at = chapter.dataset.anchor;
-    index.append(link);
-  }
-  examples.querySelector('.band > .wrap').append(index);
-
-  for (const table of document.querySelectorAll('[data-page="conversation"] .fx-t')) {
-    const tableKey = table.classList.contains('fx-fields') ? 'form-fields' : 'form-rubric';
-    const heading = table.closest('.fx-sec').querySelector('h3');
-    if (!heading.id) heading.id = `practice-${tableKey}`;
-    table.setAttribute('aria-labelledby', heading.id);
-
-    // Keep the accessibility tree tabular when narrow CSS changes the visual layout.
-    table.setAttribute('role', 'table');
-    const columnHeaders = [...table.tHead.rows[0].cells];
-    for (const [index, header] of columnHeaders.entries()) {
-      header.id = `practice-${tableKey}-column-${index + 1}`;
-      header.setAttribute('role', 'columnheader');
-    }
-
-    for (const group of [table.tHead, ...table.tBodies]) {
-      group.setAttribute('role', 'rowgroup');
-      for (const row of group.rows) row.setAttribute('role', 'row');
-    }
-    for (const [index, row] of [...table.tBodies[0].rows].entries()) {
-      const [rowHeader, ...values] = row.cells;
-      rowHeader.id = `practice-${tableKey}-row-${index + 1}`;
-      rowHeader.setAttribute('role', 'rowheader');
-      for (const [valueIndex, cell] of values.entries()) {
-        const header = columnHeaders[valueIndex + 1];
-        cell.setAttribute('role', 'cell');
-        cell.setAttribute('headers', `${rowHeader.id} ${header.id}`);
-
-        // Duplicate labels are visual only and leave passage offsets unchanged.
-        const label = document.createElement('span');
-        label.className = 'practice-table-label';
-        label.setAttribute('aria-hidden', 'true');
-        label.dataset.column = header.textContent;
-        cell.prepend(label);
-      }
-    }
-    table.classList.add('practice-stacked-table');
-  }
 })();
 
 // Draw the quote around live, selectable text. The two strokes share the
 // top pointer and meet at the blue connector above “After Ignition”.
 (() => {
   if (!window.ResizeObserver) return;
-  const home = document.querySelector('[data-page="home"]');
-  const symbols = new Map();
-  for (const source of home.querySelectorAll('[data-seat-example]')) {
-    const role = source.dataset.seatExample;
-    const mark = home.querySelector('[data-seat="' + role + '"] .em');
-    if (mark) {
-      symbols.set(role, mark.getAttribute('d'));
-      symbols.set(source.dataset.example, mark.getAttribute('d'));
-    }
-  }
-  // The three cross-industry cases have no portrait in the role picker.
-  symbols.set('upskilling', 'M3 6Q8 4 12 7Q16 4 21 6V19Q16 17 12 20Q8 17 3 19ZM12 7V20');
-  symbols.set('chief', 'M5 5H19V21H5ZM9 3H15V7H9ZM8 13L11 16L16 11');
-  symbols.set('agents', 'M5 9V5H9M15 5H19V9M19 15V19H15M9 19H5V15M9 12L12 9L15 12L12 15Z');
-
   const resize = new ResizeObserver(entries => {
     for (const entry of entries) {
       const bubble = entry.target;
@@ -169,8 +104,8 @@
   const targets = '[data-page="home"] .pick-voice, [data-page="examples"] .example-case-details';
   for (const reveal of document.querySelectorAll(targets)) {
     const bubble = reveal.querySelector('.partner-bubble');
-    const key = reveal.dataset.panel || reveal.closest('[data-example]')?.dataset.example;
-    if (!bubble || !symbols.has(key)) continue;
+    const symbol = reveal.dataset.speechSymbol;
+    if (!bubble || !symbol) continue;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'speech-art');
     svg.setAttribute('aria-hidden', 'true');
@@ -187,7 +122,7 @@
         <path d="M0 7V20" stroke-dasharray="1 4"></path>
         <circle r="3.5"></circle>
       </g>`;
-    svg.querySelector('.speech-symbol').setAttribute('d', symbols.get(key));
+    svg.querySelector('.speech-symbol').setAttribute('d', symbol);
     bubble.append(svg);
     reveal.classList.add('speech-sequence');
     resize.observe(bubble);

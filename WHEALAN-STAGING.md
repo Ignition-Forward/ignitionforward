@@ -1,12 +1,20 @@
 # Ignition Forward staging site
 
-The `whealan/` directory contains the standalone source for the Whealan IF website draft, Uru v93. Vercel runs the standalone Node build and serves only the generated `dist-whealan/` folder. The existing Astro application and its build scripts are separate.
+Vercel builds the site from `whealan/` independently of the legacy Astro app.
+From the repository root, run:
 
-To preview from the repository root, run `node build-whealan.mjs && python3 -m http.server 8080 --directory dist-whealan` and open http://localhost:8080/.
+```sh
+npm ci --prefix whealan --ignore-scripts
+node build-whealan.mjs
+node whealan/check.mjs
+```
 
-- `index.html` contains the 34 page sections, hash router, illustrations and motion. Direct links include `/#/team`, `/#/examples` and `/#/conversation`.
-- `editorial/` contains the shared layout, typography, responsive styles and interactions. Fonts, portraits and share artwork ship locally.
-- The logo and capacity chart animate on first view and respect reduced motion. The chart replay control restarts its sequence.
-- The Uru comment interface, storage client and server are excluded. The contact form validates locally and shows the original preview message. It does not send submissions.
+Use a static server that resolves clean URLs to HTML files, such as `npx serve dist-whealan`. The homepage, `/team`, `/examples`, `/executive-coach` and `/conversation` are separate documents. Old links such as `/#/examples/finance` resolve to `/examples#finance`.
 
-This is a staging configuration. It sets a no-index response header. Review the production build, form integration and indexing settings before any production rollout.
+## Publishing and discovery
+
+- Edit content in `whealan/index.html`. Each top-level page has a unique `data-page` key. Keep its path, search title and description in `whealan/pages.mjs`.
+- `prepare.mjs` builds case studies and testimonials before splitting the pages. The build excludes the internal form walkthrough. No Uru comments or storage client are deployed.
+- `build.mjs` emits HTML, canonical links, social metadata, structured data, `/sitemap`, `/sitemap.xml`, `/robots.txt` and `/llms.txt`. Canonicals and discovery files point to https://www.ignitionforward.com. Preview pages have a noindex meta tag and previews block crawling. Only a Vercel production build enables crawling.
+- `check.mjs` checks the generated documents, links, fragments, assets, content and discovery files with scripts disabled. Set `VERCEL_ENV=production` for both build and check to test production output locally.
+- Before a production rollout, confirm the canonical domain, review remaining legacy paths, verify testimonial permissions and connect the contact form. The form still validates locally and sends nothing. Submit the production sitemap to search tools after the domain serves this build.

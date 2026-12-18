@@ -372,3 +372,12 @@ html.if-editorial[data-look="kinetic"] .legal-copy :is(p,ul,li) {
     line-height: 1.15;
   }
 }
+
+.legal-copy.directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2rem;
+}
+.directory ul { list-style: none; padding: 0; }
+.directory li a { display: inline-block; padding: .375rem 0; text-decoration: underline; text-underline-offset: .2em; }
+.directory li a:hover { color: var(--sig); }

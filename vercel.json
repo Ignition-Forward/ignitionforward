@@ -1,18 +1,40 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm ci --prefix whealan --ignore-scripts --no-fund --no-audit",
   "buildCommand": "node build-whealan.mjs",
   "outputDirectory": "dist-whealan",
-  "headers": [
+  "cleanUrls": true,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
+      "source": "/eos-implementers",
+      "destination": "/executive-coach",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/conversation",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/team",
+      "permanent": true
+    },
+    {
+      "source": "/pe-portfolio",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/fund-managers",
+      "destination": "/fund-partner",
+      "permanent": true
+    },
+    {
+      "source": "/how-we-help",
+      "destination": "/how-we-work",
+      "permanent": true
     }
   ]
 }

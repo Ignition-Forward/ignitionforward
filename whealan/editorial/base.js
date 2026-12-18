@@ -4,17 +4,6 @@
 
   const rail = wall.querySelector('.quote-wall-rail');
   const cards = [...rail.children];
-  // The homepage card owns the quote, attribution and portrait.
-  for (const card of cards) {
-    const quote = card.querySelector('figure.testimonial');
-    if (!quote) continue;
-    const destination = document.querySelector(`[data-testimonials~="${quote.dataset.topic}"]`);
-    if (!destination) continue;
-    const example = quote.cloneNode(true);
-    example.dataset.permission = card.dataset.permission;
-    destination.append(example);
-  }
-
   const previous = wall.querySelector('[data-quote-prev]');
   const next = wall.querySelector('[data-quote-next]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
