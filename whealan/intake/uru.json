@@ -1,0 +1,44 @@
+{
+  "schema": "uru.gem.v2",
+  "schemaVersion": 2,
+  "name": "Website intake",
+  "description": "Server-only contact form receiver. No visitor access to data or email actions.",
+  "framework": "server_function",
+  "servingMode": "top_level_app",
+  "entry": "server.mjs",
+  "bindings": {
+    "datasets": [
+      "c579bbc4-d1fe-48d8-9cb0-bb7c62d4a560"
+    ],
+    "tools": {
+      "howdy": {
+        "integration": "googlesuper_howdy_google",
+        "operations": [
+          "GOOGLESUPER_SEND_EMAIL"
+        ]
+      }
+    }
+  },
+  "capabilities": {
+    "actions": {
+      "acknowledge": {
+        "toolRole": "howdy",
+        "operation": "GOOGLESUPER_SEND_EMAIL"
+      }
+    }
+  },
+  "dataset_mutation_allowed": true,
+  "roles": [
+    {
+      "key": "visitor",
+      "label": "Visitor",
+      "default": true,
+      "actions": [],
+      "queries": [],
+      "jobs": [],
+      "functions": [],
+      "datasets": {},
+      "storage": "none"
+    }
+  ]
+}

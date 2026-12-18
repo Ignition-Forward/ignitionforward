@@ -87,7 +87,7 @@ const website = { '@type':'WebSite', '@id':origin+'/#website', name:org.name, ur
 
 await mkdir(output, {recursive:true});
 const save = (name, data) => writeFile(new URL(name, output), data);
-const assets = new Set(['icon-180.png', 'favicon.ico', 'ignition-forward.png', 'share.png']);
+const assets = new Set(['editorial/contact.mjs', 'editorial/contact-fields.mjs', 'icon-180.png', 'favicon.ico', 'ignition-forward.png', 'share.png']);
 for (const tag of document.querySelectorAll('link[rel="stylesheet"], script[src]')) {
   const path = tag.getAttribute('href') || tag.getAttribute('src');
   if (path.startsWith('/')) assets.add(path.slice(1));

@@ -2214,3 +2214,20 @@ html.if-editorial[data-look="kinetic"] .conversation-layout .form-end .btn { mar
   html.if-editorial[data-look="kinetic"] .conversation-layout .conversation-intro h1 { font-size: 8.8vw; }
   html.if-editorial[data-look="kinetic"] .conversation-layout .frow textarea { height: 56px; }
 }
+
+.conversation-layout .contact-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.conversation-layout .form[hidden] { display: none !important; }
+.conversation-layout .form[aria-busy] button { cursor: progress; opacity: .75; }
+.conversation-layout .contact-received {
+  padding-block: clamp(24px, 4vw, 56px);
+  border-block: 1px solid var(--silver);
+}
+.conversation-layout .contact-received svg { color: var(--if-accent); }
+.conversation-layout .contact-received h2 { margin: 20px 0 12px; }
+.conversation-layout .contact-received p { max-width: 36ch; font-size: 1.25rem; }
